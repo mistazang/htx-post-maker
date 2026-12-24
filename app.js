@@ -225,7 +225,7 @@ function chip(text, x, y, o) { // filled label box, x/y = top-left
 function contain(im, x, y, w, h) { const s = Math.min(w / im.width, h / im.height); ctx.drawImage(im, x + (w - im.width * s) / 2, y + (h - im.height * s) / 2, im.width * s, im.height * s); }
 const logo = k => HIDE[k] ? null : (LOGO[k] || IMG[k] || null);
 // the club crest is drawn about a third larger than the league logo, which is centred beside it
-const CLUB = 1.5;
+const CLUB = 1.6;
 function logos(x, y, s, gap = 18) {
   const club = logo('club'), league = logo('league'), cs = Math.round(s * CLUB); let cx = x;
   if (club) { contain(club, cx, y, cs, cs); cx += cs + gap; }
@@ -296,7 +296,7 @@ D.gameday = (W0, H0) => {
     if (v.showBand) band(-260, 560, 900, 230, -14);
     if (v.showNumber && num) outlineNum(num, 1110, 520, 560, 'right', 'rgba(255,255,255,0.18)');
     drawPhoto({ box: [0, 0, n > 1 ? 540 : 620, 1350], fadeR: true, cut: n > 1 ? { cx: 255, foot: 1300, h: 1150, maxW: 470 } : { cx: 300, foot: 1300, h: 1150, maxW: 600 } });
-    const lx = logos(56, 44, 92); teamLine(lx + 4, 44 + 92 * CLUB / 2 + 9, 26);
+    const lx = logos(56, 40, 104); teamLine(lx + 4, 40 + 104 * CLUB / 2 + 9, 26);
     eventBadge(1024, 44, 170, 150);
     const R = 1024, cw = 500;
     T([v.top, v.title].filter(s => s.trim()).join(' · '), R, 300, { f: 'I', s: 28, col: S.accent, align: 'right', max: cw, ph: 'GA Winter Showcase · Champions Cup', up: false });
@@ -323,8 +323,8 @@ D.gameday = (W0, H0) => {
     }
   } else {
     if (v.showBand) band(-260, 600, 820, 200, -14);
-    drawPhoto({ box: [0, 270, 560, 930], fadeR: true, fadeB: 0.85, cut: { cx: 290, foot: 1190, h: 900, maxW: 520 } });
-    logos(56, 130, 100); eventBadge(1024, 110, 170, 170);
+    drawPhoto({ box: [0, 310, 560, 890], fadeR: true, fadeB: 0.85, cut: { cx: 290, foot: 1190, h: 860, maxW: 520 } });
+    logos(56, 110, 112); eventBadge(1024, 110, 170, 170);
     const R = 1024, cw = 560;
     T(v.top, R, 370, { f: 'I', s: 28, col: S.accent, align: 'right', max: cw, ph: 'GA Winter Showcase', up: false });
     W(v.title, R, 470, { f: 'B', s: 110, lh: 0.86, col: WHITE, align: 'right', maxW: cw, lines: 2, ph: 'Champions Cup', up: true });
@@ -347,7 +347,7 @@ D.result = () => {
   const v = V();
   drawPhoto({ box: [0, 0, 1080, 860], fadeB: 0.65, cut: { cx: 540, foot: 860, h: 800, maxW: 1000 } });
   fadeDown(560, 300);
-  logos(56, 52, 92);
+  logos(56, 44, 104);
   const r = T('FULL TIME', 56, 830, { f: 'B', s: 150, col: WHITE });
   if (v.outcome !== 'None') {
     const look = { Win: [S.accent, INK, S.accent], Draw: [WHITE, INK, WHITE], Loss: ['transparent', WHITE, WHITE] }[v.outcome];
@@ -377,7 +377,7 @@ D.birthday = () => {
   }
   drawPhoto({ box: [240, 190, 600, 720], shape: 'arch', cut: { cx: 540, foot: 1350, h: 1100, maxW: 900 } });
   fadeDown(830, 520);
-  logos(56, 40, 86, 16); teamLine(1024, 98, 26, 'right');
+  logos(56, 36, 96, 16); teamLine(1024, 98, 26, 'right');
   T(v.belated ? 'HAPPY BELATED' : 'HAPPY', 540, 1058, { f: 'B', s: 64, col: S.accent, align: 'center', tr: 6 });
   T('BIRTHDAY', 540, 1222, { f: 'B', s: 196, col: WHITE, align: 'center', max: 968 });
   // name · number line, centred as a whole
@@ -392,10 +392,10 @@ D.spotlight = () => {
   const v = V(), num = digits(v.num), X = 690, cw = 334;
   drawPhoto({ box: [0, 0, 620, 1350], cut: { cx: 310, foot: 1350, h: 1250, maxW: 600 } });
   ctx.fillStyle = S.accent; ctx.fillRect(600, 0, 40, 1350);
-  logos(X, 50, 80, 14); teamLine(X, 50 + 80 * CLUB + 40, 24);
-  T('Player spotlight', X, 262, { f: 'I', s: 30, col: S.accent, up: false });
-  const nh = W(v.name, X, 390, { f: 'B', s: 112, lh: 0.86, col: WHITE, maxW: cw, lines: 2, ph: 'Player name', up: true });
-  let y = 390 + nh - 20;
+  logos(X, 44, 88, 14); teamLine(X, 44 + 88 * CLUB + 38, 24);
+  T('Player spotlight', X, 290, { f: 'I', s: 30, col: S.accent, up: false });
+  const nh = W(v.name, X, 410, { f: 'B', s: 112, lh: 0.86, col: WHITE, maxW: cw, lines: 2, ph: 'Player name', up: true });
+  let y = 410 + nh - 20;
   T([num ? '#' + num : '', v.pos].filter(s => s.trim()).join(' · '), X, y + 40, { f: 'B', s: 56, col: S.accent, max: cw, ph: '#00 · Position' });
   y += 90;
   const stats = +v.stats;
@@ -412,7 +412,7 @@ D.spotlight = () => {
 D.coach = () => {
   const v = V();
   ctx.fillStyle = '#f4f2ee'; ctx.fillRect(0, 0, 1080, 1350); ctx.fillStyle = INK; ctx.fillRect(0, 0, 1080, 300);
-  const im = logo('club'); let tx = 56; if (im) { contain(im, 56, 44, 124, 124); tx = 200; }
+  const im = logo('club'); let tx = 56; if (im) { contain(im, 50, 30, 160, 160); tx = 236; }
   light = false; T('From the coach', tx, 118, { f: 'B', s: 64, col: WHITE }); teamLine(tx, 156, 26);
   light = true;
   if (v.showPhoto) drawPhoto({ box: [700, 150, 320, 320], shape: 'circle', ring: 10 });
@@ -425,11 +425,11 @@ D.coach = () => {
 
 D.announce = () => {
   const v = V();
-  logos(56, 52, 92);
+  logos(56, 44, 100);
   const lab = (v.label || 'Team news'); ctx.font = F.I(26); const lw = ctx.measureText(lab).width + 44;
   chip(lab, 1024 - lw, 62, { f: 'I', s: 26, pad: 22, bg: S.accent, ink: INK });
-  const hh = W(v.head, 56, 360, { f: 'B', s: 170, lh: 0.84, col: WHITE, maxW: 968, lines: 2, ph: 'Big news', up: true });
-  W(v.sub, 56, 360 + hh + 10, { f: 'I', s: 40, lh: 1.25, col: WHITE, maxW: 900, lines: 2, ph: 'One-line headline goes here.' });
+  const hh = W(v.head, 56, 390, { f: 'B', s: 170, lh: 0.84, col: WHITE, maxW: 968, lines: 2, ph: 'Big news', up: true });
+  W(v.sub, 56, 390 + hh + 10, { f: 'I', s: 40, lh: 1.25, col: WHITE, maxW: 900, lines: 2, ph: 'One-line headline goes here.' });
   if (v.showPhoto) drawPhoto({ box: [0, 760, 1080, 420], cut: { cx: 540, foot: 1180, h: 420, maxW: 1080 } });
   ctx.fillStyle = S.accent; ctx.fillRect(0, 1180, 1080, 170);
   const old = light; light = true;
@@ -442,7 +442,7 @@ D.reel = () => {
   const v = V();
   drawPhoto({ box: [0, 0, 1080, 1920], ph: [240, 300, 600, 640], cut: { cx: 540, foot: 1920, h: 1500, maxW: 1080 } });
   fadeDown(1000, 920);
-  logos(56, 130, 100);
+  logos(56, 110, 112);
   let y = 1080;
   if (v.showTag) { const t = (v.tag.trim() || 'Winter Cup'); chip(t, 56, y, { f: 'I', s: 30, pad: 22, bg: v.tag.trim() ? S.accent : hexA(S.accent, 0.4), ink: INK }); y += 70; }
   T(v.title, 56, y + 170, { f: 'B', s: 196, col: WHITE, max: 968, ph: 'Highlights' });
@@ -453,7 +453,7 @@ D.reel = () => {
 D.top10 = () => {
   const v = V();
   if (v.showBand) band(-300, 820, 1700, 300, -14);
-  logos(56, 130, 100);
+  logos(56, 110, 112);
   T(v.kick, 56, 360, { f: 'I', s: 40, col: S.accent, max: 968, ph: 'Top 10 plays of the season', up: false });
   T(v.rank, 30, 1000, { f: 'B', s: 760, col: v.rank.trim() ? WHITE : 'rgba(255,255,255,0.35)', ph: '10' });
   const h = W(v.title, 56, 1360, { f: 'B', s: 120, lh: 0.88, col: WHITE, maxW: 968, lines: 2, ph: 'Play title here', up: true });
@@ -483,7 +483,7 @@ D.goal = () => {
 
 D.end = () => {
   const v = V();
-  const c = logo('club'), l = logo('league'), cs = 290, ls = 200, gap = 36, tw = (c ? cs : 0) + (l ? ls : 0) + (c && l ? gap : 0);
+  const c = logo('club'), l = logo('league'), cs = 340, ls = 210, gap = 36, tw = (c ? cs : 0) + (l ? ls : 0) + (c && l ? gap : 0);
   let ex = 540 - tw / 2; if (c) { contain(c, ex, 520, cs, cs); ex += cs + gap; } if (l) contain(l, ex, 520 + (c ? (cs - ls) / 2 : 0), ls, ls);
   W(S.team, 540, 990, { f: 'B', s: 180, lh: 0.82, col: WHITE, maxW: 968, lines: 2, ph: 'Team name', up: true, align: 'center' });
   ctx.fillStyle = S.accent; ctx.fillRect(470, 1200, 140, 8);
