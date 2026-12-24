@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTX post maker</title>
+<meta name="claude:search" content="A free Instagram graphic maker for a youth soccer team. Pick a template such as game day, final score, birthday, player spotlight, coach message, announcement or reel cover, type the details, add a photo and save the picture. Black and gold sports styling with bold condensed headlines.">
+<meta name="description" content="Free Instagram post maker for HTX GA 13/14: game day, final score, birthdays, player spotlight, coach message, announcements and highlight reel graphics.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>HTX post maker</h1>
+<p>Pick a template, fill it in, add a photo and save the picture. Your photos stay on your device. Nothing is uploaded.</p>
+</header>
+
+<nav class="picker" id="picker" aria-label="Templates"></nav>
+
+<div class="stage">
+<div class="seg" id="fmtSeg" role="group" aria-label="Size" hidden>
+<button id="fPost" class="on" type="button">Feed post 4:5</button>
+<button id="fStory" type="button">Story 9:16</button>
+</div>
+<div class="frame" id="frame"><canvas id="cv" width="1080" height="1350" aria-label="Post preview"></canvas><img id="out" alt="Your post"></div>
+<div class="btns center"><button class="pri" id="save" type="button">Save image</button></div>
+<p class="hint"><b>To save:</b> tap Save image, or press and hold the picture and tap <b>Save to Photos</b>. On a computer, right-click it and choose Save Image.</p>
+<p id="msg" role="status"></p>
+</div>
+
+<div class="form">
+<section>
+<h2 id="tplTitle">Details</h2>
+<div id="fields" class="fields"></div>
+</section>
+
+<section id="photoSec">
+<h2>Photo</h2>
+<div class="btns"><button class="pri" id="addPhoto" type="button">Add photo</button><button class="ghost" id="clrPhoto" type="button" hidden>Remove</button></div>
+<input type="file" id="photoIn" accept="image/*">
+<p class="note" id="photoNote"></p>
+<div id="adj" hidden class="adj">
+<label>Size<input type="range" id="pSize" min="50" max="170" value="100"></label>
+<label>Left or right<input type="range" id="pX" min="-400" max="400" value="0"></label>
+<label>Up or down<input type="range" id="pY" min="-400" max="400" value="0"></label>
+<div class="btns"><button class="ghost" id="pReset" type="button">Reset position</button></div>
+</div>
+</section>
+
+<section>
+<h2>Look</h2>
+<p class="sub">Accent colour</p>
+<div class="sw" id="sw"></div>
+<div class="cust"><label class="inline">Your own<input type="color" id="accentPick"></label></div>
+<label class="mt">Team name<input type="text" id="team" autocomplete="off"></label>
+</section>
+
+<section>
+<h2>Logos</h2>
+<div id="logos"></div>
+<input type="file" id="logoIn" accept="image/*">
+<p class="note">Your logos are saved on this device and used on every template. A logo with a see-through background looks cleanest.</p>
+</section>
+
+<div class="btns"><button class="ghost" id="resetTpl" type="button">Clear this template</button><button class="ghost" id="resetAll" type="button">Clear everything</button></div>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
