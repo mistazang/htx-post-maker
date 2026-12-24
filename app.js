@@ -224,7 +224,14 @@ function chip(text, x, y, o) { // filled label box, x/y = top-left
 }
 function contain(im, x, y, w, h) { const s = Math.min(w / im.width, h / im.height); ctx.drawImage(im, x + (w - im.width * s) / 2, y + (h - im.height * s) / 2, im.width * s, im.height * s); }
 const logo = k => HIDE[k] ? null : (LOGO[k] || IMG[k] || null);
-function logos(x, y, s, gap = 18) { let cx = x; for (const k of ['club', 'league']) { const im = logo(k); if (im) { contain(im, cx, y, s, s); cx += s + gap; } } return cx; }
+// the club crest is drawn about a third larger than the league logo, which is centred beside it
+const CLUB = 1.5;
+function logos(x, y, s, gap = 18) {
+  const club = logo('club'), league = logo('league'), cs = Math.round(s * CLUB); let cx = x;
+  if (club) { contain(club, cx, y, cs, cs); cx += cs + gap; }
+  if (league) { contain(league, cx, y + (club ? (cs - s) / 2 : 0), s, s); cx += s + gap; }
+  return cx;
+}
 function eventBadge(right, y, maxW, maxH) { const im = logo('event'); if (!im) return; const s = Math.min(maxW / im.width, maxH / im.height); ctx.drawImage(im, right - im.width * s, y, im.width * s, im.height * s); }
 function outlineNum(n, x, y, size, align, stroke) {
   const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const c = o.getContext('2d');
@@ -289,7 +296,7 @@ D.gameday = (W0, H0) => {
     if (v.showBand) band(-260, 560, 900, 230, -14);
     if (v.showNumber && num) outlineNum(num, 1110, 520, 560, 'right', 'rgba(255,255,255,0.18)');
     drawPhoto({ box: [0, 0, n > 1 ? 540 : 620, 1350], fadeR: true, cut: n > 1 ? { cx: 255, foot: 1300, h: 1150, maxW: 470 } : { cx: 300, foot: 1300, h: 1150, maxW: 600 } });
-    const lx = logos(56, 52, 92); teamLine(lx + 4, 108, 26);
+    const lx = logos(56, 44, 92); teamLine(lx + 4, 44 + 92 * CLUB / 2 + 9, 26);
     eventBadge(1024, 44, 170, 150);
     const R = 1024, cw = 500;
     T([v.top, v.title].filter(s => s.trim()).join(' · '), R, 300, { f: 'I', s: 28, col: S.accent, align: 'right', max: cw, ph: 'GA Winter Showcase · Champions Cup', up: false });
@@ -370,7 +377,7 @@ D.birthday = () => {
   }
   drawPhoto({ box: [240, 190, 600, 720], shape: 'arch', cut: { cx: 540, foot: 1350, h: 1100, maxW: 900 } });
   fadeDown(830, 520);
-  logos(56, 48, 86, 16); teamLine(1024, 100, 26, 'right');
+  logos(56, 40, 86, 16); teamLine(1024, 98, 26, 'right');
   T(v.belated ? 'HAPPY BELATED' : 'HAPPY', 540, 1058, { f: 'B', s: 64, col: S.accent, align: 'center', tr: 6 });
   T('BIRTHDAY', 540, 1222, { f: 'B', s: 196, col: WHITE, align: 'center', max: 968 });
   // name · number line, centred as a whole
@@ -385,7 +392,7 @@ D.spotlight = () => {
   const v = V(), num = digits(v.num), X = 690, cw = 334;
   drawPhoto({ box: [0, 0, 620, 1350], cut: { cx: 310, foot: 1350, h: 1250, maxW: 600 } });
   ctx.fillStyle = S.accent; ctx.fillRect(600, 0, 40, 1350);
-  const lx = logos(X, 60, 80, 14); if (lx === X) teamLine(X, 110, 24); else teamLine(lx + 2, 110, 24);
+  logos(X, 50, 80, 14); teamLine(X, 50 + 80 * CLUB + 40, 24);
   T('Player spotlight', X, 262, { f: 'I', s: 30, col: S.accent, up: false });
   const nh = W(v.name, X, 390, { f: 'B', s: 112, lh: 0.86, col: WHITE, maxW: cw, lines: 2, ph: 'Player name', up: true });
   let y = 390 + nh - 20;
@@ -405,7 +412,7 @@ D.spotlight = () => {
 D.coach = () => {
   const v = V();
   ctx.fillStyle = '#f4f2ee'; ctx.fillRect(0, 0, 1080, 1350); ctx.fillStyle = INK; ctx.fillRect(0, 0, 1080, 300);
-  const im = logo('club'); let tx = 56; if (im) { contain(im, 56, 56, 92, 92); tx = 166; }
+  const im = logo('club'); let tx = 56; if (im) { contain(im, 56, 44, 124, 124); tx = 200; }
   light = false; T('From the coach', tx, 118, { f: 'B', s: 64, col: WHITE }); teamLine(tx, 156, 26);
   light = true;
   if (v.showPhoto) drawPhoto({ box: [700, 150, 320, 320], shape: 'circle', ring: 10 });
@@ -476,8 +483,8 @@ D.goal = () => {
 
 D.end = () => {
   const v = V();
-  const ims = ['club', 'league'].map(logo).filter(Boolean); const s = 220, gap = 28, tw = ims.length * s + (ims.length - 1) * gap;
-  ims.forEach((im, i) => contain(im, 540 - tw / 2 + i * (s + gap), 560, s, s));
+  const c = logo('club'), l = logo('league'), cs = 290, ls = 200, gap = 36, tw = (c ? cs : 0) + (l ? ls : 0) + (c && l ? gap : 0);
+  let ex = 540 - tw / 2; if (c) { contain(c, ex, 520, cs, cs); ex += cs + gap; } if (l) contain(l, ex, 520 + (c ? (cs - ls) / 2 : 0), ls, ls);
   W(S.team, 540, 990, { f: 'B', s: 180, lh: 0.82, col: WHITE, maxW: 968, lines: 2, ph: 'Team name', up: true, align: 'center' });
   ctx.fillStyle = S.accent; ctx.fillRect(470, 1200, 140, 8);
   T('Follow the journey', 540, 1290, { f: 'I', s: 44, col: WHITE, align: 'center', up: false });
